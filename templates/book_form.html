@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Ticket - Railway Reservation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Book Your Ticket</h2>
+      <p style="color: #666;">Complete your booking details</p>
+    </div>
+
+    <div class="card">
+      <div style="margin-bottom: 30px; padding: 20px; background: #f8f9ff; border-radius: 10px;">
+        <h3 style="color: #667eea; margin-bottom: 15px;">Train Details</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+          <div>
+            <strong>Train Number:</strong> {{ train[0] }}
+          </div>
+          <div>
+            <strong>Train Name:</strong> {{ train[1] }}
+          </div>
+          {% if train|length > 4 and train[4] %}
+          <div>
+            <strong>Date:</strong> {{ train[4] }}
+          </div>
+          {% endif %}
+          {% if train|length > 5 and train[5] %}
+          <div>
+            <strong>Time:</strong> {{ train[5] }}
+          </div>
+          {% endif %}
+          <div>
+            <strong>Available Seats:</strong> 
+            <span style="color: #28a745; font-weight: 600;">{{ train[3] }}</span>
+          </div>
+        </div>
+      </div>
+
+      <form method="POST" action="{{ url_for('book_ticket', train_no=train[0]) }}">
+        <h3 style="color: #667eea; margin-bottom: 20px; font-size: 1.3em;">Select Your Preference</h3>
+        
+        <div class="form-group">
+          <label for="ac_type">Coach Type</label>
+          <select id="ac_type" name="ac_type" required style="width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; font-family: inherit;">
+            <option value="AC">AC (Air Conditioned)</option>
+            <option value="Non-AC" selected>Non-AC</option>
+          </select>
+        </div>
+
+        <div style="margin-top: 30px; display: flex; gap: 15px;">
+          <button type="submit" class="btn-primary" style="flex: 1;">Confirm Booking</button>
+          <a href="{{ url_for('passenger_dashboard') }}" class="btn" style="padding: 15px 30px;">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+

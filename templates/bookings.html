@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookings - Railway Reservation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="{{ 'success' if category == 'success' else 'error' }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if session.get('username') %}
+    <div class="info-bar">
+      <h3>🎫 My Bookings</h3>
+      <div>
+        <a href="{{ url_for('passenger_dashboard') }}" class="btn">Back to Dashboard</a>
+      </div>
+    </div>
+    {% elif session.get('admin') %}
+    <div class="info-bar">
+      <h3>📋 All Bookings</h3>
+      <div>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Back to Dashboard</a>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="header">
+      <h2>Booking Details</h2>
+      <p style="color: #666;">View all your train bookings</p>
+    </div>
+
+    {% if bookings %}
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Username</th>
+            <th>Train Number</th>
+            <th>Seat Number</th>
+            <th>Coach Type</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr>
+            <td><strong>#{{ b[0] }}</strong></td>
+            <td>{{ b[1] }}</td>
+            <td>{{ b[2] }}</td>
+            <td>
+              <span style="background: #667eea; color: white; padding: 5px 12px; border-radius: 20px; font-weight: 600;">
+                Seat {{ b[3] }}
+              </span>
+            </td>
+            <td>
+              {% if b|length > 4 and b[4] %}
+                {% if b[4] == 'AC' %}
+                <span style="background: #28a745; color: white; padding: 5px 12px; border-radius: 20px; font-weight: 600;">
+                  {{ b[4] }}
+                </span>
+                {% else %}
+                <span style="background: #ffc107; color: white; padding: 5px 12px; border-radius: 20px; font-weight: 600;">
+                  {{ b[4] }}
+                </span>
+                {% endif %}
+              {% else %}
+                <span style="background: #ffc107; color: white; padding: 5px 12px; border-radius: 20px; font-weight: 600;">Non-AC</span>
+              {% endif %}
+            </td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="color: #28a745; font-weight: 600;">✓ Confirmed</span>
+                {% if session.get('username') %}
+                <a href="{{ url_for('cancel_booking', booking_id=b[0]) }}" 
+                   class="btn-action btn-danger" 
+                   onclick="return confirm('Are you sure you want to cancel this booking?')"
+                   style="padding: 5px 15px; font-size: 12px;">Cancel</a>
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h3>No Bookings Found</h3>
+      <p>You haven't made any bookings yet.</p>
+      {% if session.get('username') %}
+      <a href="{{ url_for('passenger_dashboard') }}" class="btn" style="margin-top: 20px;">Browse Trains</a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="{{ url_for('index') }}" style="color: #667eea; text-decoration: none; font-weight: 600;">← Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>

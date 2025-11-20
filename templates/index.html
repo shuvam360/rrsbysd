@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Railway Reservation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🚆 Railway Reservation System</h1>
+      <p style="font-size: 1.2em; color: #666; margin-top: 10px;">Your trusted partner for seamless train bookings</p>
+    </div>
+    
+    <div style="text-align: center; margin: 40px 0;">
+      <div class="nav">
+        <a href="/admin" class="secondary">Admin Login</a>
+        <a href="/login">Passenger Login</a>
+        <a href="/register" class="secondary">Register New Account</a>
+      </div>
+    </div>
+
+    <div style="margin-top: 50px; padding: 30px; background: linear-gradient(135deg, #f8f9ff 0%, #e8ecff 100%); border-radius: 15px;">
+      <h3 style="color: #667eea; margin-bottom: 20px; font-size: 1.5em;">Why Choose Us?</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: left;">
+        <div>
+          <h4 style="color: #764ba2; margin-bottom: 10px;">⚡ Quick Booking</h4>
+          <p style="color: #666;">Book your tickets in just a few clicks</p>
+        </div>
+        <div>
+          <h4 style="color: #764ba2; margin-bottom: 10px;">🔒 Secure</h4>
+          <p style="color: #666;">Your data is safe and protected</p>
+        </div>
+        <div>
+          <h4 style="color: #764ba2; margin-bottom: 10px;">📱 Easy Access</h4>
+          <p style="color: #666;">Access your bookings anytime, anywhere</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

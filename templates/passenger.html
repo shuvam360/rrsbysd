@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Dashboard - Railway Reservation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="info-bar">
+      <h3>Welcome, {{ username }}! 👋</h3>
+      <div>
+        <a href="{{ url_for('my_bookings') }}" class="btn" style="margin-right: 10px;">My Bookings</a>
+        <a href="{{ url_for('logout') }}" class="btn secondary">Logout</a>
+      </div>
+    </div>
+
+    <div class="header">
+      <h2>Available Trains</h2>
+      <p style="color: #666;">Select a train to book your ticket</p>
+    </div>
+
+    <div class="card">
+      <h3 style="color: #667eea; margin-bottom: 20px; font-size: 1.3em;">🔍 Search Trains</h3>
+      <form method="GET" action="{{ url_for('passenger_dashboard') }}" class="form-inline">
+        <input type="text" name="search" placeholder="Search by train number or name..." 
+               value="{{ search_query if search_query else '' }}" 
+               style="flex: 1; min-width: 250px;">
+        <button type="submit" class="btn-primary" style="width: auto; padding: 12px 30px;">Search</button>
+        {% if search_query %}
+        <a href="{{ url_for('passenger_dashboard') }}" class="btn" style="width: auto; padding: 12px 20px; margin-left: 10px;">Clear</a>
+        {% endif %}
+      </form>
+    </div>
+
+    {% if search_query %}
+    <div style="margin: 20px 0; padding: 15px; background: #e8f4f8; border-radius: 10px; border-left: 4px solid #667eea;">
+      <strong>Search Results:</strong> Found {{ trains|length }} train(s) matching "{{ search_query }}"
+    </div>
+    {% endif %}
+
+    {% if trains %}
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Train Number</th>
+            <th>Train Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Total Seats</th>
+            <th>Available Seats</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in trains %}
+          <tr>
+            <td><strong>{{ t[0] }}</strong></td>
+            <td>{{ t[1] }}</td>
+            <td>
+              {% if t|length > 4 and t[4] %}
+                <span style="font-weight: 600;">{{ t[4] }}</span>
+              {% else %}
+                <span style="color: #999;">N/A</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if t|length > 5 and t[5] %}
+                <span style="font-weight: 600; color: #667eea;">{{ t[5] }}</span>
+              {% else %}
+                <span style="color: #999;">N/A</span>
+              {% endif %}
+            </td>
+            <td>{{ t[2] }}</td>
+            <td>
+              {% if t[3] > 0 %}
+                <span style="color: #28a745; font-weight: 600;">{{ t[3] }} Available</span>
+              {% else %}
+                <span style="color: #dc3545; font-weight: 600;">Sold Out</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if t[3] > 0 %}
+                <a href="{{ url_for('book_ticket', train_no=t[0]) }}" class="btn-action">Book Now</a>
+              {% else %}
+                <span style="color: #999;">Unavailable</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <h3>{% if search_query %}No Trains Found{% else %}No Trains Available{% endif %}</h3>
+      <p>{% if search_query %}Try a different search term.{% else %}Please check back later for available trains.{% endif %}</p>
+      {% if search_query %}
+      <a href="{{ url_for('passenger_dashboard') }}" class="btn" style="margin-top: 20px;">View All Trains</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</body>
+</html>

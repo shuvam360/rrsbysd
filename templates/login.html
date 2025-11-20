@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Login - Railway Reservation System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h2>Passenger Login</h2>
+      <p style="color: #666;">Sign in to access your account</p>
+    </div>
+
+    <div class="form-container">
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form method="post">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+
+      <div style="text-align: center; margin-top: 25px;">
+        <p style="color: #666;">Don't have an account? <a href="{{ url_for('register') }}" style="color: #667eea; text-decoration: none; font-weight: 600;">Register here</a></p>
+        <a href="{{ url_for('index') }}" style="display: inline-block; margin-top: 15px; color: #667eea; text-decoration: none;">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
