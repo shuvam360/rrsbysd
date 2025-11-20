@@ -1,3 +1,4 @@
+import os
 from flask import Flask, render_template, request, redirect, url_for, flash, session
 import sqlite3
 
@@ -301,5 +302,13 @@ def logout():
 # -----------------------------
 # Run
 # -----------------------------
+# if __name__ == "__main__":
+#     app.run(debug=True, host='0.0.0.0', port=5000)
+
 if __name__ == "__main__":
-    app.run(debug=True, host='0.0.0.0', port=5000)
+    # Use PORT env var when deployed (platforms like Render/Heroku set this).
+    port = int(os.environ.get("PORT", 5000))
+    # Use host 0.0.0.0 so the container accepts external connections.
+    debug_mode = os.environ.get("FLASK_DEBUG", "False").lower() in ("1", "true", "yes")
+    app.run(host="0.0.0.0", port=port, debug=debug_mode)
+
